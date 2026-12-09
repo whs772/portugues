@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Plano de estudos de português</title>
+<meta name="theme-color" content="#1F6F54">
+<meta name="description" content="Checklist de estudos de português com progresso salvo no aparelho.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Português">
+<style>
+:root{--bg:#F2F4F1;--ink:#16201C;--mut:#5C6B64;--line:#D4DBD6;--ok:#1F6F54;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121815;--ink:#E7EEE9;--mut:#9BAAA2;--line:#2B3731;--ok:#5CC29A;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121815;--ink:#E7EEE9;--mut:#9BAAA2;--line:#2B3731;--ok:#5CC29A;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:var(--bg);padding:.9rem 1rem .7rem;border-bottom:1px solid var(--line)}
+.in,main{max-width:44rem;margin:0 auto}
+main{padding:0 1rem 3rem}
+h1{font:600 1.35rem/1.2 Georgia,'Times New Roman',serif;margin:0 0 .6rem}
+.meter,.bar{background:var(--line);overflow:hidden}
+.meter{height:.5rem;border-radius:1rem}
+.meter i,.bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .25s}
+#sum{font-size:.85rem;color:var(--mut);margin:.4rem 0 .55rem}
+.tools{display:flex;gap:.5rem;flex-wrap:wrap}
+.tools button{font:inherit;font-size:.85rem;padding:.4rem .75rem;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:.5rem;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--ok);outline-offset:2px}
+ul{list-style:none;margin:0;padding:0}
+ul ul{margin-left:1.1rem;padding-left:.6rem;border-left:1px solid var(--line)}
+.l1{margin-top:1.6rem}
+.row{display:flex;align-items:flex-start;gap:.15rem;min-height:2.25rem}
+.tg,.sp{flex:none;width:2.25rem;height:2.25rem}
+.tg{background:none;border:0;cursor:pointer;position:relative}
+.tg::before{content:"";position:absolute;left:50%;top:50%;width:.45rem;height:.45rem;border:solid var(--mut);border-width:0 2px 2px 0;transform:translate(-65%,-50%) rotate(-45deg);transition:transform .15s}
+.open>.row .tg::before{transform:translate(-50%,-70%) rotate(45deg)}
+label{flex:1;display:flex;gap:.55rem;align-items:flex-start;padding:.4rem 0;cursor:pointer}
+input[type=checkbox]{flex:none;width:1.2rem;height:1.2rem;margin:.1rem 0 0;accent-color:var(--ok)}
+.num{color:var(--mut);font-variant-numeric:tabular-nums;font-size:.85em;padding-top:.12em}
+.l1>.row label{font:600 1.25rem/1.3 Georgia,'Times New Roman',serif}
+.l2>.row label{font-weight:600}
+.cnt{flex:none;align-self:center;font-size:.8rem;color:var(--mut);font-variant-numeric:tabular-nums;padding-right:.25rem}
+.leaf.done .t{color:var(--mut);text-decoration:line-through}
+li:not(.open)>ul{display:none}
+.bar{height:3px;margin:0 0 .3rem 2.4rem}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="in">
+<h1>Plano de estudos de português</h1>
+<div class="meter"><i id="meter"></i></div>
+<div id="sum"></div>
+<div class="tools">
+<button type="button" id="ex">Expandir tudo</button>
+<button type="button" id="co">Recolher tudo</button>
+<button type="button" id="rs">Limpar progresso</button>
+</div></div></header>
+<main><ul id="tree"></ul></main>
+<script>
+const RAW=`
+1 Fundamentos da língua
+1.1 Ortografia | Alfabeto e uso das letras (s/z/x, g/j, ç/ss/sc/sç/xc, ch/x); Acentuação gráfica; Uso do hífen; Maiúsculas e minúsculas; Palavras confundíveis
+1.1.2 | Oxítonas; Paroxítonas; Proparoxítonas; Hiatos (i e u tônicos); Ditongos abertos (éi, éu, ói); Acento diferencial; Novo Acordo Ortográfico
+1.1.3 | Prefixos; Palavras compostas; Ênclise e mesóclise
+1.1.5 | Mal/mau, mas/mais, a/há, afim/a fim; Porque, por que, porquê e por quê
+1.2 Fonética e fonologia | Fonema, letra e dígrafo; Vogais, semivogais e consoantes; Encontros vocálicos (ditongo, tritongo, hiato); Encontros consonantais e dígrafos; Divisão silábica; Tonicidade; Ortoépia e prosódia
+1.3 Pontuação | Vírgula; Ponto, interrogação e exclamação; Ponto e vírgula; Dois-pontos; Travessão, parênteses e aspas; Reticências
+1.3.1 | No interior da oração; No período composto
+2 Morfologia
+2.1 Estrutura das palavras | Radical, vogal temática e tema; Afixos e desinências
+2.2 Formação de palavras | Derivação; Composição; Outros processos (hibridismo, abreviação, sigla, neologismo, estrangeirismo)
+2.2.1 | Prefixal; Sufixal; Parassintética; Regressiva; Imprópria
+2.2.2 | Justaposição; Aglutinação
+2.3 Classes de palavras | Substantivo; Adjetivo; Artigo; Numeral; Pronome; Verbo; Advérbio e locução adverbial; Preposição; Conjunção; Interjeição; Palavras denotativas
+2.3.1 | Classificação; Gênero, número e grau
+2.3.2 | Adjetivo pátrio e locução adjetiva; Flexão e graus
+2.3.5 | Pessoais; Possessivos; Demonstrativos; Indefinidos; Interrogativos; Relativos
+2.3.6 | Conjugações e vogal temática; Modos; Tempos simples e compostos; Formas nominais; Vozes; Classificação (regulares, irregulares, defectivos, abundantes, auxiliares); Locuções verbais
+3 Sintaxe
+3.1 Frase, oração e período
+3.2 Termos essenciais | Sujeito; Predicado; Predicativo do sujeito e do objeto
+3.2.1 | Simples; Composto; Oculto; Indeterminado; Oração sem sujeito
+3.2.2 | Verbal; Nominal; Verbo-nominal
+3.3 Termos integrantes | Objeto direto e indireto; Complemento nominal; Agente da passiva
+3.4 Termos acessórios | Adjunto adnominal; Adjunto adverbial; Aposto; Vocativo
+3.5 Período composto | Coordenação; Subordinação
+3.5.1 | Assindética; Sindética (aditiva, adversativa, alternativa, conclusiva, explicativa)
+3.5.2 | Substantivas; Adjetivas; Adverbiais; Reduzidas
+3.5.2.1 | Subjetiva; Objetiva direta; Objetiva indireta; Completiva nominal; Predicativa; Apositiva
+3.5.2.2 | Restritiva; Explicativa
+3.5.2.3 | Causal; Consecutiva; Condicional; Concessiva; Comparativa; Conformativa; Final; Proporcional; Temporal
+3.6 Concordância | Verbal; Nominal
+3.7 Regência | Verbal; Nominal
+3.8 Crase | Casos obrigatórios; Casos proibidos; Casos facultativos
+3.9 Colocação pronominal
+3.10 Emprego de “que” e “se”
+4 Semântica e estilo
+4.1 Relações de sentido | Sinonímia e antonímia; Homonímia e paronímia; Polissemia; Hiperonímia e hiponímia
+4.2 Denotação e conotação
+4.3 Figuras de linguagem | Figuras de palavras; Figuras de pensamento; Figuras de sintaxe; Figuras de som; Vícios de linguagem
+4.3.1 | Metáfora; Comparação; Metonímia; Sinédoque; Catacrese; Antonomásia; Sinestesia
+4.3.2 | Antítese; Paradoxo (oximoro); Ironia; Hipérbole; Eufemismo; Litotes; Prosopopeia; Gradação; Apóstrofe
+4.3.3 | Elipse; Zeugma; Pleonasmo; Polissíndeto e assíndeto; Anáfora; Hipérbato; Silepse; Anacoluto
+4.3.4 | Aliteração; Assonância; Onomatopeia; Paronomásia
+4.3.5 | Ambiguidade; Cacofonia; Eco; Barbarismo e solecismo; Pleonasmo vicioso; Preciosismo e arcaísmo
+4.4 Variação linguística | Histórica; Geográfica; Social; Situacional
+4.5 Funções da linguagem | Referencial e emotiva; Conativa e fática; Poética e metalinguística
+5 Leitura e produção de texto
+5.1 Interpretação de texto | Compreensão e interpretação; Ideia central e ideias secundárias; Inferência, pressuposto e subentendido; Intertextualidade; Textos não verbais (charge, tirinha, infográfico)
+5.2 Coesão textual | Referencial (pronomes, sinônimos, elipse); Sequencial (conectivos e operadores argumentativos)
+5.3 Coerência textual
+5.4 Tipos textuais | Narrativo; Descritivo; Dissertativo; Injuntivo
+5.5 Gêneros textuais | Jornalísticos (notícia, reportagem, editorial, crônica); Argumentativos (artigo de opinião, carta do leitor); Oficiais (ofício, requerimento, ata, e-mail formal); Publicitários (anúncio, slogan, propaganda)
+5.6 Redação dissertativo-argumentativa | Introdução e tese; Desenvolvimento e tipos de argumento; Conclusão e proposta de intervenção; Revisão e reescrita
+6 Literatura em língua portuguesa
+6.1 Literatura portuguesa | Trovadorismo; Humanismo; Classicismo (Camões); Barroco (Padre Vieira); Arcadismo; Romantismo, Realismo e Simbolismo; Modernismo (Pessoa, Saramago)
+6.2 Literatura brasileira | Quinhentismo; Barroco (Gregório de Matos); Arcadismo; Romantismo; Realismo, Naturalismo, Parnasianismo e Simbolismo; Pré-Modernismo; Modernismo; Contemporâneo
+6.2.4 | Poesia (1ª, 2ª e 3ª gerações); Prosa (indianista, urbana, regionalista)
+6.2.7 | Primeira fase (Semana de 22); Segunda fase (poesia e romance de 30); Terceira fase (Geração de 45)
+`;
+const K='ptchk',$=s=>document.querySelector(s),nodes=[],map={},done=new Set();
+function add(id,t){
+  if(map[id])return map[id];
+  const n={id,t,c:[],d:id.split('.').length},i=id.lastIndexOf('.');
+  map[id]=n;(i>0?map[id.slice(0,i)].c:nodes).push(n);return n;
+}
+RAW.trim().split('\n').forEach(l=>{
+  const[h,k]=l.split('|'),m=h.trim().match(/^(\S+)\s*(.*)$/);
+  add(m[1],m[2]);
+  if(k)k.split(';').forEach((t,i)=>add(m[1]+'.'+(i+1),t.trim()));
+});
+const leaves=n=>n.c.length?n.c.flatMap(leaves):[n];
+function save(){try{localStorage.setItem(K,JSON.stringify([...done]))}catch(e){}}
+function setOpen(li,o){
+  li.classList.toggle('open',o);
+  const b=li.querySelector(':scope>.row>.tg');
+  if(b)b.setAttribute('aria-expanded',o);
+}
+function build(n){
+  const li=document.createElement('li'),row=document.createElement('div');
+  li.className='l'+Math.min(n.d,3)+(n.c.length?' has':' leaf');
+  row.className='row';n.li=li;
+  if(n.c.length){
+    const b=document.createElement('button');
+    b.type='button';b.className='tg';
+    b.setAttribute('aria-label','Expandir ou recolher '+n.id);
+    b.setAttribute('aria-expanded','false');
+    b.onclick=()=>setOpen(li,!li.classList.contains('open'));
+    row.append(b);
+  }else{
+    const s=document.createElement('span');s.className='sp';row.append(s);
+  }
+  const lab=document.createElement('label'),cb=document.createElement('input');
+  cb.type='checkbox';n.cb=cb;
+  cb.onchange=()=>{leaves(n).forEach(l=>cb.checked?done.add(l.id):done.delete(l.id));refresh();save()};
+  lab.innerHTML='<span class="num">'+n.id+'</span><span class="t">'+n.t+'</span>';
+  lab.prepend(cb);row.append(lab);
+  if(n.c.length){
+    const c=document.createElement('span');c.className='cnt';n.cnt=c;row.append(c);
+  }
+  li.append(row);
+  if(n.d==1){
+    const bar=document.createElement('div'),i=document.createElement('i');
+    bar.className='bar';bar.append(i);n.bar=i;li.append(bar);
+  }
+  if(n.c.length){
+    const ul=document.createElement('ul');
+    n.c.forEach(k=>ul.append(build(k)));li.append(ul);
+  }
+  if(n.d==1)setOpen(li,true);
+  return li;
+}
+function calc(n){
+  if(!n.c.length){
+    const d=done.has(n.id)?1:0;
+    n.cb.checked=!!d;n.li.classList.toggle('done',!!d);
+    return[d,1];
+  }
+  let d=0,t=0;
+  n.c.forEach(k=>{const r=calc(k);d+=r[0];t+=r[1]});
+  n.cb.checked=d==t;n.cb.indeterminate=d>0&&d<t;
+  n.cnt.textContent=d+'/'+t;
+  if(n.bar)n.bar.style.width=(100*d/t)+'%';
+  return[d,t];
+}
+function refresh(){
+  let D=0,T=0;
+  nodes.forEach(n=>{const r=calc(n);D+=r[0];T+=r[1]});
+  const p=Math.round(100*D/T);
+  $('#meter').style.width=p+'%';
+  $('#sum').textContent=D+' de '+T+' tópicos concluídos ('+p+'%)';
+}
+try{JSON.parse(localStorage.getItem(K)||'[]').forEach(id=>{if(map[id]&&!map[id].c.length)done.add(id)})}catch(e){}
+nodes.forEach(n=>$('#tree').append(build(n)));
+refresh();
+$('#ex').onclick=()=>document.querySelectorAll('li.has').forEach(li=>setOpen(li,true));
+$('#co').onclick=()=>document.querySelectorAll('li.has').forEach(li=>setOpen(li,false));
+let armed=0;const rs=$('#rs');
+rs.onclick=()=>{
+  if(!armed){
+    rs.textContent='Toque de novo para confirmar';
+    armed=setTimeout(()=>{armed=0;rs.textContent='Limpar progresso'},3000);
+    return;
+  }
+  clearTimeout(armed);armed=0;rs.textContent='Limpar progresso';
+  done.clear();refresh();save();
+};
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+</script>
+</body>
+</html>
