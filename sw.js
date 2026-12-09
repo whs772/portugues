@@ -1,5 +1,5 @@
 // Aumente a versão ao adicionar/remover arquivos da lista ASSETS.
-const CACHE = 'pt-checklist-v1';
+const CACHE = 'pt-checklist-v2';
 const ASSETS = [
   './',
   './index.html',
